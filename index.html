@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Question for Sofie</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 3rem;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            max-width: 450px;
+            border: 2px solid #fff;
+        }
+        h1 { color: #d81b60; font-size: 2.5rem; margin-bottom: 10px; }
+        p { color: #444; font-size: 1.1rem; line-height: 1.5; }
+        .buttons { 
+            margin-top: 2.5rem; 
+            display: flex; 
+            justify-content: center; 
+            gap: 20px;
+            height: 50px; 
+        }
+        button {
+            padding: 12px 35px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        #yesBtn { 
+            background-color: #ff4081; 
+            color: white; 
+            box-shadow: 0 4px 15px rgba(255, 64, 129, 0.4);
+            animation: pulse 1.5s infinite;
+        }
+        #noBtn { 
+            background-color: #9e9e9e; 
+            color: white; 
+            position: absolute; 
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .celebration { display: none; }
+        .heart { color: #ff4081; font-size: 1.5rem; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="askSection">
+            <h1>Hi Sofie! <span class="heart">❤️</span></h1>
+            <p>I wanted to ask you something special...</p>
+            <p><strong>Will you make me the luckiest person and go to Prom with me?</strong></p>
+            <div class="buttons">
+                <button id="yesBtn" onclick="celebrate()">YES!</button>
+                <button id="noBtn" onmouseover="moveButton()">No</button>
+            </div>
+        </div>
+
+        <div id="celebrateSection" class="celebration">
+            <h1>YES! 🎉</h1>
+            <p>I can't wait to celebrate with you, Sofie!</p>
+            <p>Best. Prom. Ever. 💃✨</p>
+        </div>
+    </div>
+
+    <script>
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            // Randomly move the button within the screen bounds
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth - 50);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight - 50);
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function celebrate() {
+            document.getElementById('askSection').style.display = 'none';
+            document.getElementById('celebrateSection').style.display = 'block';
+            
+            // Trigger pink and white confetti
+            var end = Date.now() + (5 * 1000);
+            var colors = ['#ff4081', '#ffffff', '#ff9a9e'];
+
+            (function frame() {
+              confetti({ particleCount: 3, angle: 60, spread: 55, origin: { x: 0 }, colors: colors });
+              confetti({ particleCount: 3, angle: 120, spread: 55, origin: { x: 1 }, colors: colors });
+              if (Date.now() < end) { requestAnimationFrame(frame); }
+            }());
+        }
+    </script>
+</body>
+</html>
